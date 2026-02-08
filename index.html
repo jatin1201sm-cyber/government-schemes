@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Government Schemes Information Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+        }
+        header {
+            background: #1e88e5;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .search-box {
+            padding: 15px;
+            text-align: center;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .container {
+            padding: 20px;
+        }
+        .scheme {
+            background: white;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        .scheme h2 {
+            margin: 0;
+            color: #1e88e5;
+        }
+        .label {
+            font-weight: bold;
+        }
+        footer {
+            background: #1e88e5;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Government Schemes Information Portal</h1>
+    <p>Find schemes, eligibility & benefits easily</p>
+</header>
+
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search scheme by name, category, age, income..." onkeyup="searchScheme()">
+</div>
+
+<div class="container" id="schemeList">
+
+    <div class="scheme">
+        <h2>Pradhan Mantri Jan Dhan Yojana</h2>
+        <p><span class="label">Category:</span> Banking</p>
+        <p><span class="label">Eligibility:</span> Indian citizen above 10 years</p>
+        <p><span class="label">Benefits:</span> Zero balance account, insurance cover</p>
+    </div>
+
+    <div class="scheme">
+        <h2>Ayushman Bharat Yojana</h2>
+        <p><span class="label">Category:</span> Health</p>
+        <p><span class="label">Eligibility:</span> Low income families</p>
+        <p><span class="label">Benefits:</span> Health insurance up to ₹5 lakh</p>
+    </div>
+
+    <div class="scheme">
+        <h2>Pradhan Mantri Kisan Samman Nidhi</h2>
+        <p><span class="label">Category:</span> Agriculture</p>
+        <p><span class="label">Eligibility:</span> Small and marginal farmers</p>
+        <p><span class="label">Benefits:</span> ₹6000 per year financial support</p>
+    </div>
+
+    <div class="scheme">
+        <h2>Beti Bachao Beti Padhao</h2>
+        <p><span class="label">Category:</span> Women & Child</p>
+        <p><span class="label">Eligibility:</span> Girl child</p>
+        <p><span class="label">Benefits:</span> Education & protection support</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>Developed for Human Welfare ❤️</p>
+</footer>
+
+<script>
+    function searchScheme() {
+        let input = document.getElementById("search").value.toLowerCase();
+        let schemes = document.getElementsByClassName("scheme");
+
+        for (let i = 0; i < schemes.length; i++) {
+            let text = schemes[i].innerText.toLowerCase();
+            schemes[i].style.display = text.includes(input) ? "block" : "none";
+        }
+    }
+</script>
+
+</body>
+</html>
